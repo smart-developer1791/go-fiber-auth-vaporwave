@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaporwave Register | Join The Dimension</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+
+      .font-retro {
+        font-family: "Press Start 2P", cursive;
+      }
+      .font-vapor {
+        font-family: "Orbitron", sans-serif;
+      }
+
+      @keyframes grid-scroll {
+        from {
+          transform: perspective(500px) rotateX(60deg) translateY(0);
+        }
+        to {
+          transform: perspective(500px) rotateX(60deg) translateY(50px);
+        }
+      }
+
+      @keyframes sun-pulse {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 30px #ff6b9d) drop-shadow(0 0 60px #c44569);
+        }
+        50% {
+          filter: drop-shadow(0 0 50px #ff6b9d) drop-shadow(0 0 100px #c44569);
+        }
+      }
+
+      @keyframes float-statue {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @keyframes palm-sway {
+        0%,
+        100% {
+          transform: rotate(-3deg);
+        }
+        50% {
+          transform: rotate(3deg);
+        }
+      }
+
+      @keyframes scanline {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(100vh);
+        }
+      }
+
+      @keyframes float-shape {
+        0%,
+        100% {
+          transform: translateY(0) rotateY(0deg) rotateX(0deg);
+        }
+        25% {
+          transform: translateY(-15px) rotateY(90deg) rotateX(45deg);
+        }
+        50% {
+          transform: translateY(0) rotateY(180deg) rotateX(0deg);
+        }
+        75% {
+          transform: translateY(15px) rotateY(270deg) rotateX(-45deg);
+        }
+      }
+
+      @keyframes neon-flicker {
+        0%,
+        19%,
+        21%,
+        23%,
+        25%,
+        54%,
+        56%,
+        100% {
+          text-shadow:
+            0 0 10px #01cdfe,
+            0 0 20px #01cdfe,
+            0 0 40px #01cdfe,
+            0 0 80px #01cdfe;
+        }
+        20%,
+        24%,
+        55% {
+          text-shadow: none;
+        }
+      }
+
+      @keyframes strength-pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      .grid-floor {
+        position: fixed;
+        bottom: 0;
+        left: -50%;
+        width: 200%;
+        height: 40%;
+        background:
+          linear-gradient(90deg, rgba(255, 113, 206, 0.3) 1px, transparent 1px),
+          linear-gradient(rgba(255, 113, 206, 0.3) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: grid-scroll 2s linear infinite;
+        transform-origin: center top;
+      }
+
+      .vaporwave-sun {
+        position: absolute;
+        bottom: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 250px;
+        height: 125px;
+        background: linear-gradient(
+          180deg,
+          #01cdfe 0%,
+          #b967ff 30%,
+          #ff71ce 60%,
+          #0c0c1e 100%
+        );
+        border-radius: 125px 125px 0 0;
+        animation: sun-pulse 4s ease-in-out infinite;
+        overflow: hidden;
+      }
+
+      .sun-lines div {
+        position: absolute;
+        width: 100%;
+        height: 6px;
+        background: #0c0c1e;
+      }
+
+      .scanlines {
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.1) 0px,
+          rgba(0, 0, 0, 0.1) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+        pointer-events: none;
+        z-index: 100;
+      }
+
+      .scanline-moving {
+        position: fixed;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(1, 205, 254, 0.15);
+        animation: scanline 8s linear infinite;
+        pointer-events: none;
+        z-index: 101;
+      }
+
+      .statue {
+        position: absolute;
+        font-size: 70px;
+        filter: drop-shadow(0 0 20px rgba(1, 205, 254, 0.5));
+        animation: float-statue 6s ease-in-out infinite;
+      }
+
+      .palm-tree {
+        position: absolute;
+        bottom: 12%;
+        font-size: 100px;
+        filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+        animation: palm-sway 4s ease-in-out infinite;
+      }
+
+      .floating-shape {
+        position: absolute;
+        animation: float-shape 8s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px currentColor);
+      }
+
+      .form-card {
+        background: linear-gradient(
+          135deg,
+          rgba(1, 205, 254, 0.15) 0%,
+          rgba(185, 103, 255, 0.15) 50%,
+          rgba(255, 113, 206, 0.15) 100%
+        );
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(1, 205, 254, 0.3);
+        box-shadow:
+          0 0 30px rgba(1, 205, 254, 0.3),
+          0 0 60px rgba(185, 103, 255, 0.2),
+          inset 0 0 30px rgba(255, 113, 206, 0.1);
+      }
+
+      .vapor-input {
+        background: rgba(12, 12, 30, 0.8);
+        border: 2px solid rgba(185, 103, 255, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .vapor-input:focus {
+        border-color: #01cdfe;
+        box-shadow:
+          0 0 20px rgba(1, 205, 254, 0.5),
+          inset 0 0 10px rgba(1, 205, 254, 0.1);
+      }
+
+      .vapor-input.error {
+        border-color: #ff4757;
+        box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
+      }
+
+      .vapor-input.success {
+        border-color: #2ed573;
+        box-shadow: 0 0 15px rgba(46, 213, 115, 0.4);
+      }
+
+      .vapor-btn {
+        background: linear-gradient(
+          135deg,
+          #01cdfe 0%,
+          #b967ff 50%,
+          #ff71ce 100%
+        );
+        background-size: 200% 200%;
+        transition: all 0.3s ease;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .vapor-btn:hover:not(:disabled) {
+        background-position: 100% 0;
+        box-shadow:
+          0 0 30px rgba(1, 205, 254, 0.6),
+          0 0 60px rgba(185, 103, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .vapor-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .neon-text {
+        animation: neon-flicker 3s infinite;
+      }
+
+      .strength-bar {
+        transition: all 0.3s ease;
+      }
+
+      .strength-bar.animate {
+        animation: strength-pulse 1s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen overflow-x-hidden bg-gradient-to-b from-indigo-950 via-purple-900 to-pink-900 relative"
+  >
+    <!-- Scanlines Effect -->
+    <div class="scanlines"></div>
+    <div class="scanline-moving"></div>
+
+    <!-- Perspective Grid Floor -->
+    <div class="grid-floor"></div>
+
+    <!-- Vaporwave Sun -->
+    <div class="vaporwave-sun">
+      <div class="sun-lines">
+        <div style="bottom: 20%"></div>
+        <div style="bottom: 35%"></div>
+        <div style="bottom: 50%"></div>
+        <div style="bottom: 65%"></div>
+        <div style="bottom: 80%"></div>
+      </div>
+    </div>
+
+    <!-- Palm Trees -->
+    <div class="palm-tree left-2 md:left-8" style="animation-delay: 0.5s">
+      🌴
+    </div>
+    <div class="palm-tree right-2 md:right-8" style="animation-delay: 1.5s">
+      🌴
+    </div>
+
+    <!-- Floating Statues -->
+    <div
+      class="statue left-8 top-16 hidden md:block"
+      style="animation-delay: 1s"
+    >
+      🏛️
+    </div>
+    <div
+      class="statue right-8 top-28 hidden md:block"
+      style="animation-delay: 3s"
+    >
+      🏛️
+    </div>
+
+    <!-- Floating Geometric Shapes -->
+    <div
+      class="floating-shape text-cyan-400 left-1/4 top-16 hidden lg:block"
+      style="animation-delay: 1s; font-size: 35px"
+    >
+      ◇
+    </div>
+    <div
+      class="floating-shape text-purple-400 right-1/4 top-32 hidden lg:block"
+      style="animation-delay: 3s; font-size: 45px"
+    >
+      △
+    </div>
+    <div
+      class="floating-shape text-pink-400 left-1/3 bottom-32 hidden lg:block"
+      style="animation-delay: 5s; font-size: 30px"
+    >
+      ○
+    </div>
+
+    <!-- Main Content -->
+    <div
+      class="relative z-10 min-h-screen flex items-center justify-center p-4 py-8"
+    >
+      <div x-data="registerForm()" class="w-full max-w-md">
+        <!-- Title -->
+        <div class="text-center mb-6">
+          <h1
+            class="font-retro text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 neon-text mb-2"
+          >
+            J O I N
+          </h1>
+          <p class="font-vapor text-pink-300 tracking-widest text-sm">
+            T H E &nbsp; D I M E N S I O N
+          </p>
+        </div>
+
+        <!-- Register Form Card -->
+        <div
+          class="form-card rounded-2xl p-6 md:p-8 transform hover:scale-[1.01] transition-transform duration-300"
+        >
+          <!-- Success Message -->
+          <div
+            x-show="successMessage"
+            x-cloak
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform -translate-y-4"
+            x-transition:enter-end="opacity-100 transform translate-y-0"
+            class="mb-6 p-4 bg-gradient-to-r from-cyan-500/20 to-green-500/20 border border-cyan-400/50 rounded-xl"
+          >
+            <p
+              class="text-cyan-300 font-vapor text-center text-sm"
+              x-text="successMessage"
+            ></p>
+          </div>
+
+          <form @submit.prevent="submit" class="space-y-5">
+            <!-- Email Field -->
+            <div>
+              <label
+                class="block font-vapor text-cyan-300 text-sm mb-2 tracking-wider"
+              >
+                📧 EMAIL
+              </label>
+              <input
+                type="email"
+                x-model="form.email"
+                @blur="validateEmail"
+                @input="debounceValidateEmail"
+                :class="{'error': errors.email, 'success': validated.email}"
+                class="vapor-input w-full px-4 py-3 rounded-xl text-pink-100 font-vapor placeholder-gray-500 focus:outline-none"
+                placeholder="your@email.vapor"
+              />
+              <div class="mt-2 h-5">
+                <p
+                  x-show="validating.email"
+                  class="text-purple-400 text-xs font-vapor flex items-center gap-2"
+                  x-cloak
+                >
+                  <svg class="animate-spin h-3 w-3" viewBox="0 0 24 24">
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                      fill="none"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    ></path>
+                  </svg>
+                  Checking availability...
+                </p>
+                <p
+                  x-show="errors.email && !validating.email"
+                  x-text="errors.email"
+                  class="text-red-400 text-xs font-vapor"
+                  x-cloak
+                ></p>
+                <p
+                  x-show="validated.email && !errors.email && !validating.email"
+                  class="text-green-400 text-xs font-vapor"
+                  x-cloak
+                >
+                  ✓ Email available
+                </p>
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div>
+              <label
+                class="block font-vapor text-cyan-300 text-sm mb-2 tracking-wider"
+              >
+                🔐 PASSWORD
+              </label>
+              <div class="relative">
+                <input
+                  :type="showPassword ? 'text' : 'password'"
+                  x-model="form.password"
+                  @input="validatePassword"
+                  :class="{'error': errors.password, 'success': passwordStrength >= 3}"
+                  class="vapor-input w-full px-4 py-3 pr-12 rounded-xl text-pink-100 font-vapor placeholder-gray-500 focus:outline-none"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  @click="showPassword = !showPassword"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-pink-400 transition-colors"
+                >
+                  <span x-text="showPassword ? '🙈' : '👁️'"></span>
+                </button>
+              </div>
+
+              <!-- Password Strength Bar -->
+              <div class="mt-3" x-show="form.password.length > 0" x-cloak>
+                <div class="flex gap-1 mb-2">
+                  <template x-for="i in 5">
+                    <div
+                      class="h-2 flex-1 rounded-full transition-all duration-300"
+                      :class="{
+                                             'bg-gray-700': i > passwordStrength,
+                                             'bg-red-500 strength-bar animate': i <= passwordStrength && passwordStrength === 1,
+                                             'bg-orange-500 strength-bar': i <= passwordStrength && passwordStrength === 2,
+                                             'bg-yellow-500 strength-bar': i <= passwordStrength && passwordStrength === 3,
+                                             'bg-green-500 strength-bar': i <= passwordStrength && passwordStrength === 4,
+                                             'bg-cyan-400 strength-bar': i <= passwordStrength && passwordStrength === 5
+                                         }"
+                    ></div>
+                  </template>
+                </div>
+                <p
+                  class="text-xs font-vapor"
+                  :class="{
+                                   'text-red-400': passwordStrength === 1,
+                                   'text-orange-400': passwordStrength === 2,
+                                   'text-yellow-400': passwordStrength === 3,
+                                   'text-green-400': passwordStrength === 4,
+                                   'text-cyan-400': passwordStrength === 5
+                               }"
+                  x-text="passwordMessage"
+                ></p>
+              </div>
+              <p
+                x-show="errors.password"
+                x-text="errors.password"
+                class="mt-2 text-red-400 text-xs font-vapor"
+                x-cloak
+              ></p>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div>
+              <label
+                class="block font-vapor text-cyan-300 text-sm mb-2 tracking-wider"
+              >
+                🔑 CONFIRM PASSWORD
+              </label>
+              <div class="relative">
+                <input
+                  :type="showConfirm ? 'text' : 'password'"
+                  x-model="form.confirmPassword"
+                  @input="validateConfirm"
+                  :class="{'error': errors.confirmPassword, 'success': validated.confirmPassword}"
+                  class="vapor-input w-full px-4 py-3 pr-12 rounded-xl text-pink-100 font-vapor placeholder-gray-500 focus:outline-none"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  @click="showConfirm = !showConfirm"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-pink-400 transition-colors"
+                >
+                  <span x-text="showConfirm ? '🙈' : '👁️'"></span>
+                </button>
+              </div>
+              <div class="mt-2 h-5">
+                <p
+                  x-show="errors.confirmPassword"
+                  x-text="errors.confirmPassword"
+                  class="text-red-400 text-xs font-vapor"
+                  x-cloak
+                ></p>
+                <p
+                  x-show="validated.confirmPassword && !errors.confirmPassword"
+                  class="text-green-400 text-xs font-vapor"
+                  x-cloak
+                >
+                  ✓ Passwords match
+                </p>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              :disabled="loading || !canSubmit"
+              class="vapor-btn w-full py-4 rounded-xl font-vapor text-white tracking-wider relative overflow-hidden mt-6"
+            >
+              <span x-show="!loading">🌴 CREATE ACCOUNT 🌴</span>
+              <span
+                x-show="loading"
+                class="flex items-center justify-center gap-2"
+              >
+                <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    fill="none"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  ></path>
+                </svg>
+                CREATING...
+              </span>
+            </button>
+          </form>
+
+          <!-- Login Link -->
+          <div class="mt-6 text-center">
+            <p class="font-vapor text-gray-400 text-sm">
+              Already in the dimension?
+              <a
+                href="/login"
+                class="text-pink-400 hover:text-cyan-400 transition-colors underline underline-offset-4"
+              >
+                LOGIN
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Retro Badge -->
+        <div class="mt-6 text-center">
+          <span class="font-retro text-xs text-cyan-500/50"
+            >E S T . &nbsp; 1 9 8 5</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function registerForm() {
+        return {
+          form: {
+            email: "",
+            password: "",
+            confirmPassword: "",
+          },
+          errors: {},
+          validated: {},
+          validating: {},
+          loading: false,
+          showPassword: false,
+          showConfirm: false,
+          successMessage: "",
+          passwordStrength: 0,
+          passwordMessage: "",
+          emailTimeout: null,
+
+          get canSubmit() {
+            return (
+              this.validated.email &&
+              this.passwordStrength >= 2 &&
+              this.validated.confirmPassword &&
+              !Object.values(this.errors).some((e) => e)
+            );
+          },
+
+          debounceValidateEmail() {
+            this.errors.email = "";
+            clearTimeout(this.emailTimeout);
+            if (this.form.email.length > 3) {
+              this.emailTimeout = setTimeout(() => this.validateEmail(), 500);
+            }
+          },
+
+          async validateEmail() {
+            if (!this.form.email) {
+              this.errors.email = "Email is required";
+              this.validated.email = false;
+              return;
+            }
+
+            if (!this.isValidEmail(this.form.email)) {
+              this.errors.email = "Invalid email format";
+              this.validated.email = false;
+              return;
+            }
+
+            this.validating.email = true;
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "email",
+                  value: this.form.email,
+                }),
+              });
+              const data = await res.json();
+
+              if (data.valid) {
+                this.errors.email = "";
+                this.validated.email = true;
+              } else {
+                this.errors.email = data.message;
+                this.validated.email = false;
+              }
+            } catch (e) {
+              this.errors.email = "Validation failed";
+            } finally {
+              this.validating.email = false;
+            }
+          },
+
+          async validatePassword() {
+            if (!this.form.password) {
+              this.passwordStrength = 0;
+              this.passwordMessage = "";
+              return;
+            }
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "password",
+                  value: this.form.password,
+                }),
+              });
+              const data = await res.json();
+              this.passwordStrength = data.strength || 0;
+              this.passwordMessage = data.message || "";
+              this.errors.password = data.valid ? "" : data.message;
+            } catch (e) {
+              console.error("Password validation failed");
+            }
+
+            if (this.form.confirmPassword) {
+              this.validateConfirm();
+            }
+          },
+
+          validateConfirm() {
+            if (!this.form.confirmPassword) {
+              this.errors.confirmPassword = "";
+              this.validated.confirmPassword = false;
+              return;
+            }
+
+            if (this.form.password !== this.form.confirmPassword) {
+              this.errors.confirmPassword = "Passwords do not match";
+              this.validated.confirmPassword = false;
+            } else {
+              this.errors.confirmPassword = "";
+              this.validated.confirmPassword = true;
+            }
+          },
+
+          isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          },
+
+          async submit() {
+            if (!this.canSubmit) return;
+
+            this.loading = true;
+            this.successMessage = "";
+
+            try {
+              const res = await fetch("/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(this.form),
+              });
+
+              const data = await res.json();
+
+              if (data.success) {
+                this.successMessage = data.message;
+                setTimeout(() => {
+                  window.location.href = data.redirect;
+                }, 1200);
+              } else {
+                if (data.errors) {
+                  data.errors.forEach((err) => {
+                    this.errors[err.field] = err.message;
+                    this.validated[err.field] = false;
+                  });
+                } else if (data.message) {
+                  this.errors.email = data.message;
+                }
+              }
+            } catch (e) {
+              this.errors.email = "Connection failed. Try again.";
+            } finally {
+              this.loading = false;
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>

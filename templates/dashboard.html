@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaporwave Dashboard | A E S T H E T I C</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .font-retro {
+        font-family: "Press Start 2P", cursive;
+      }
+      .font-vapor {
+        font-family: "Orbitron", sans-serif;
+      }
+
+      @keyframes grid-scroll {
+        from {
+          transform: perspective(500px) rotateX(60deg) translateY(0);
+        }
+        to {
+          transform: perspective(500px) rotateX(60deg) translateY(50px);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes rainbow {
+        0% {
+          filter: hue-rotate(0deg);
+        }
+        100% {
+          filter: hue-rotate(360deg);
+        }
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow:
+            0 0 20px rgba(255, 113, 206, 0.5),
+            0 0 40px rgba(1, 205, 254, 0.3);
+        }
+        50% {
+          box-shadow:
+            0 0 40px rgba(255, 113, 206, 0.8),
+            0 0 80px rgba(1, 205, 254, 0.5);
+        }
+      }
+
+      .grid-floor {
+        position: fixed;
+        bottom: 0;
+        left: -50%;
+        width: 200%;
+        height: 50%;
+        background:
+          linear-gradient(90deg, rgba(185, 103, 255, 0.2) 1px, transparent 1px),
+          linear-gradient(rgba(185, 103, 255, 0.2) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: grid-scroll 3s linear infinite;
+        transform-origin: center top;
+      }
+
+      .scanlines {
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.05) 0px,
+          rgba(0, 0, 0, 0.05) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+        pointer-events: none;
+        z-index: 100;
+      }
+
+      .header-card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 113, 206, 0.2) 0%,
+          rgba(1, 205, 254, 0.2) 50%,
+          rgba(185, 103, 255, 0.2) 100%
+        );
+        backdrop-filter: blur(20px);
+        border-bottom: 2px solid rgba(255, 113, 206, 0.3);
+      }
+
+      .welcome-card {
+        background: linear-gradient(
+          135deg,
+          rgba(12, 12, 30, 0.9) 0%,
+          rgba(30, 20, 50, 0.9) 100%
+        );
+        border: 2px solid rgba(185, 103, 255, 0.3);
+        animation: pulse-glow 4s ease-in-out infinite;
+      }
+
+      .logout-btn {
+        background: linear-gradient(135deg, #ff71ce 0%, #ff4757 100%);
+        transition: all 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .rainbow {
+        animation: rainbow 10s linear infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-b from-purple-950 via-indigo-950 to-slate-950 relative"
+  >
+    <!-- Scanlines -->
+    <div class="scanlines"></div>
+
+    <!-- Grid Floor -->
+    <div class="grid-floor"></div>
+
+    <!-- Header -->
+    <header class="header-card relative z-10">
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-3xl rainbow">🌴</span>
+          <span
+            class="font-retro text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-cyan-400 to-purple-400 text-sm md:text-base"
+          >
+            V A P O R
+          </span>
+        </div>
+
+        <div x-data="{ loading: false }" class="flex items-center gap-4">
+          <span class="font-vapor text-cyan-300 text-sm hidden md:block"
+            >{{.email}}</span
+          >
+          <button
+            @click="logout()"
+            :disabled="loading"
+            class="logout-btn px-4 py-2 rounded-lg font-vapor text-white text-sm flex items-center gap-2"
+          >
+            <span x-show="!loading">🚪 LOGOUT</span>
+            <span x-show="loading" class="flex items-center gap-2">
+              <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24">
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  fill="none"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                ></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      class="relative z-10 flex items-center justify-center min-h-[calc(100vh-80px)] p-4"
+    >
+      <div class="text-center">
+        <!-- Welcome Card -->
+        <div
+          class="welcome-card rounded-2xl p-8 md:p-12 max-w-lg mx-auto float-animation"
+        >
+          <div class="text-6xl md:text-8xl mb-6 rainbow">🗿</div>
+          <h1
+            class="font-retro text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-cyan-400 to-purple-400 mb-4"
+          >
+            W E L C O M E
+          </h1>
+          <p class="font-vapor text-purple-300 mb-6">
+            You have entered the<br />
+            <span class="text-cyan-400">A E S T H E T I C</span> dimension
+          </p>
+          <div class="flex justify-center gap-4 text-4xl">
+            <span class="float-animation" style="animation-delay: 0s">🌴</span>
+            <span class="float-animation" style="animation-delay: 0.5s"
+              >💎</span
+            >
+            <span class="float-animation" style="animation-delay: 1s">🌊</span>
+            <span class="float-animation" style="animation-delay: 1.5s"
+              >🦩</span
+            >
+            <span class="float-animation" style="animation-delay: 2s">🌴</span>
+          </div>
+        </div>
+
+        <!-- User Info -->
+        <div class="mt-8 font-vapor text-pink-300/50 text-sm">
+          Logged in as: <span class="text-cyan-400">{{.email}}</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Decorative Elements -->
+    <div
+      class="fixed bottom-4 left-4 text-4xl opacity-30 float-animation hidden md:block"
+    >
+      🌴
+    </div>
+    <div
+      class="fixed bottom-4 right-4 text-4xl opacity-30 float-animation hidden md:block"
+      style="animation-delay: 1s"
+    >
+      🌴
+    </div>
+    <div
+      class="fixed top-1/2 left-4 text-3xl opacity-20 float-animation hidden lg:block"
+      style="animation-delay: 2s"
+    >
+      🗿
+    </div>
+    <div
+      class="fixed top-1/2 right-4 text-3xl opacity-20 float-animation hidden lg:block"
+      style="animation-delay: 2.5s"
+    >
+      🗿
+    </div>
+
+    <script>
+      async function logout() {
+        try {
+          const res = await fetch("/api/logout", { method: "POST" });
+          const data = await res.json();
+          if (data.redirect) {
+            window.location.href = data.redirect;
+          }
+        } catch (e) {
+          window.location.href = "/login";
+        }
+      }
+    </script>
+  </body>
+</html>
